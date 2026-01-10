@@ -24,7 +24,7 @@ jobs:
 
             - name: Install DVC with S3 support
               run: |
-                  pip install dvc[s3]
+                  pip install 'dvc[s3]'
 
             - name: pull DVC Artifacts
               env:
