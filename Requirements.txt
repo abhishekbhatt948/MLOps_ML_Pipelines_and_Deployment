@@ -3,3 +3,8 @@ DVC-s3
 awscli
 scikit-learn
 mlflow
+boto3
+tree
+Docker
+pandas
+numpy
