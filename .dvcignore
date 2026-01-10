@@ -1,3 +1,42 @@
 # Add patterns of files dvc should ignore, which could improve
 # the performance. Learn more at
 # https://dvc.org/doc/user-guide/dvcignore
+# ----------------------------
+# Git & IDE
+# ----------------------------
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# ----------------------------
+# Python cache
+# ----------------------------
+__pycache__/
+*.pyc
+
+# ----------------------------
+# Virtual environments
+# ----------------------------
+.venv/
+venv/
+
+# ----------------------------
+# Logs & temp
+# ----------------------------
+logs/
+*.log
+tmp/
+temp/
+
+# ----------------------------
+# MLflow local runs
+# ----------------------------
+mlruns/
+
+# ----------------------------
+# Docs & images
+# ----------------------------
+*.png
+*.jpg
+*.svg
