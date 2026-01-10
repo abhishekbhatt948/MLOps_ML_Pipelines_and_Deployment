@@ -5,54 +5,41 @@ stages:
       - src/data_ingestion.py
     outs:
       - data/telecom_customer_churn_dataset.csv
-    
+
   data_validation:
-  cmd: python src/data_validation.py \
-       --input data/telecom_customer_churn_dataset.csv \
-       --output data/validated
-  deps:
-    - src/data_validation.py
-    - data/telecom_customer_churn_dataset.csv
-  outs:
-    - data/validated/churn_customer_validated.csv
+    cmd: python src/data_validation.py \
+         --input data/telecom_customer_churn_dataset.csv \
+         --output data/validated
+    deps:
+      - src/data_validation.py
+      - data/telecom_customer_churn_dataset.csv
+    outs:
+      - data/validated/churn_customer_validated.csv
 
   feature_engineering:
-  cmd: python src/feature_engineering.py \
-       --input data/validated \
-       --output data/features
-  deps:
-    - src/feature_engineering.py
-    - data/validated/churn_customer_validated.csv
-  outs:
-    - data/features/X_features.csv
-    - data/features/y_target.csv
-
-  model_training:
-  cmd: python src/model_training.py \
-       --input data/features \
-       --output models \
-       --params params.yaml
-  deps:
-    - src/model_training.py
-    - data/features/X_features.csv
-    - data/features/y_target.csv
-    - params.yaml
-  outs:
-    - models/churn_model.pkl
-    - models/scaler.pkl
-    - models/feature_names.json
-  metrics:
-    - reports/metrics.json
-
-  model_evaluation:
-    cmd: python src/model_evaluation.py \
-      --model models/churn_model.pkl \
-      --input data/features \
-      --output reports/metrics.json
+    cmd: python src/feature_engineering.py \
+         --input data/validated \
+         --output data/features
     deps:
-      - src/model_evaluation.py
-      - models/churn_model.pkl
+      - src/feature_engineering.py
+      - data/validated/churn_customer_validated.csv
+    outs:
       - data/features/X_features.csv
       - data/features/y_target.csv
+
+  model_training:
+    cmd: python src/model_training.py \
+         --input data/features \
+         --output models \
+         --params params.yaml
+    deps:
+      - src/model_training.py
+      - data/features/X_features.csv
+      - data/features/y_target.csv
+      - params.yaml
     outs:
-      - models/churn_prediction_model.pkl
+      - models/churn_model.pkl
+      - models/scaler.pkl
+      - models/feature_names.json
+    metrics:
+      - reports/metrics.json
