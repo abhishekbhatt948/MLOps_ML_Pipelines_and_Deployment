@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Project Overview</h2>
+<p>This web application predicts customer churn using a production-grade ML model.</p>
+
+<h4>Objective</h4>
+<ul>
+  <li>Identify high-risk customers</li>
+  <li>Enable proactive retention strategies</li>
+</ul>
+
+<h4>How It Works</h4>
+<ol>
+  <li>User submits customer details</li>
+  <li>Frontend calls FastAPI prediction API</li>
+  <li>MLflow Production model performs inference</li>
+  <li>Results displayed visually</li>
+</ol>
+
+<a href="/predict" class="btn btn-primary mt-3">Go to Prediction</a>
+{% endblock %}
+

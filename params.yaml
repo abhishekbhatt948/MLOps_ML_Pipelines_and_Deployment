@@ -1,0 +1,17 @@
+training:
+  test_size: 0.2
+  random_state: 42
+
+rf_tuning:
+  enable: true
+  cv: 5
+  param_grid:
+    n_estimators: [200, 300]
+    max_depth: [10, 20]
+    min_samples_split: [5, 10]
+    min_samples_leaf: [2, 4]
+    max_features: ["sqrt", "log2"]
+
+evaluation:
+  min_roc_auc: 0.75
+  min_accuracy: 0.70

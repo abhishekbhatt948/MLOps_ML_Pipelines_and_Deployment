@@ -1,0 +1,158 @@
+/* ===============================
+   Global Layout
+================================ */
+
+body {
+    background-color: #f5f7fa;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.container {
+    max-width: 900px;
+}
+
+/* ===============================
+   Navbar
+================================ */
+
+.navbar {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ===============================
+   Headings
+================================ */
+
+h2, h3, h4 {
+    color: #2c3e50;
+    margin-bottom: 16px;
+}
+
+/* ===============================
+   Cards
+================================ */
+
+.card {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+/* ===============================
+   Forms
+================================ */
+
+.form-control {
+    border-radius: 6px;
+}
+
+label {
+    font-weight: 500;
+}
+
+/* ===============================
+   Buttons
+================================ */
+
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+.btn-success {
+    background-color: #198754;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+}
+
+/* ===============================
+   Prediction Result
+================================ */
+
+.badge {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+}
+/* ===============================
+   Prediction Result Enhancements
+================================ */
+
+#resultSection {
+    margin-top: 32px;
+}
+
+#resultSection ul.list-group {
+    margin-top: 12px;
+}
+
+#reasonList {
+    margin-top: 10px;
+    padding-left: 18px;
+}
+
+#reasonList li {
+    margin-bottom: 6px;
+    color: #495057;
+    font-size: 0.9rem;
+}
+
+/* ===============================
+   Chart Section
+================================ */
+
+canvas {
+    max-width: 320px;
+}
+
+/* ===============================
+   Chart Section
+================================ */
+
+#churnChart {
+    max-width: 320px;
+    max-height: 320px;
+    margin: 24px auto 0 auto;
+    display: block;
+}
+
+/* ===============================
+   Risk Level Colors
+================================ */
+
+.risk-high {
+    background-color: #dc3545 !important;
+}
+
+.risk-medium {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+.risk-low {
+    background-color: #198754 !important;
+}
+
+/* ===============================
+   Footer (Optional)
+================================ */
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.85rem;
+}
