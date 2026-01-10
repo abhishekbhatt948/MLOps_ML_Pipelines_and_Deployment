@@ -1,15 +1,13 @@
 stages:
   ingest:
-    cmd: python src/data_ingestion.py
+    cmd: python src/data_ingestion.py --output data/telecom_customer_churn_dataset.csv
     deps:
       - src/data_ingestion.py
     outs:
       - data/telecom_customer_churn_dataset.csv
 
   data_validation:
-    cmd: python src/data_validation.py \
-         --input data/telecom_customer_churn_dataset.csv \
-         --output data/validated
+    cmd: python src/data_validation.py --input data/telecom_customer_churn_dataset.csv --output data/validated
     deps:
       - src/data_validation.py
       - data/telecom_customer_churn_dataset.csv
@@ -17,9 +15,7 @@ stages:
       - data/validated/churn_customer_validated.csv
 
   feature_engineering:
-    cmd: python src/feature_engineering.py \
-         --input data/validated \
-         --output data/features
+    cmd: python src/feature_engineering.py --input data/validated --output data/features
     deps:
       - src/feature_engineering.py
       - data/validated/churn_customer_validated.csv
@@ -28,10 +24,7 @@ stages:
       - data/features/y_target.csv
 
   model_training:
-    cmd: python src/model_training.py \
-         --input data/features \
-         --output models \
-         --params params.yaml
+    cmd: python src/model_training.py --input data/features --output models --params params.yaml
     deps:
       - src/model_training.py
       - data/features/X_features.csv

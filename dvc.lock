@@ -1,0 +1,90 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python src/data_ingestion.py --output 
+      data/telecom_customer_churn_dataset.csv
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 0663d12d371c47ab9dacf6fdc8fb451d
+      size: 6397
+    outs:
+    - path: data/telecom_customer_churn_dataset.csv
+      hash: md5
+      md5: f626776450d5b742e12b97d7fc48da4c
+      size: 1016951
+  data_validation:
+    cmd: python src/data_validation.py --input 
+      data/telecom_customer_churn_dataset.csv --output data/validated
+    deps:
+    - path: data/telecom_customer_churn_dataset.csv
+      hash: md5
+      md5: f626776450d5b742e12b97d7fc48da4c
+      size: 1016951
+    - path: src/data_validation.py
+      hash: md5
+      md5: 68f2c2ee43dfb72c3f90c12a016a9462
+      size: 3042
+    outs:
+    - path: data/validated/churn_customer_validated.csv
+      hash: md5
+      md5: f626776450d5b742e12b97d7fc48da4c
+      size: 1016951
+  feature_engineering:
+    cmd: python src/feature_engineering.py --input data/validated --output 
+      data/features
+    deps:
+    - path: data/validated/churn_customer_validated.csv
+      hash: md5
+      md5: f626776450d5b742e12b97d7fc48da4c
+      size: 1016951
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 8fa16ff66a796034d70067fbde35f30a
+      size: 2932
+    outs:
+    - path: data/features/X_features.csv
+      hash: md5
+      md5: ce534d3d02e74fa767e587701dc5354a
+      size: 503547
+    - path: data/features/y_target.csv
+      hash: md5
+      md5: 690e300a831ebaacc78ce26819d8178e
+      size: 21136
+  model_training:
+    cmd: python src/model_training.py --input data/features --output models 
+      --params params.yaml
+    deps:
+    - path: data/features/X_features.csv
+      hash: md5
+      md5: ce534d3d02e74fa767e587701dc5354a
+      size: 503547
+    - path: data/features/y_target.csv
+      hash: md5
+      md5: 690e300a831ebaacc78ce26819d8178e
+      size: 21136
+    - path: params.yaml
+      hash: md5
+      md5: 36bb213a26d9753228808907d069fe54
+      size: 312
+    - path: src/model_training.py
+      hash: md5
+      md5: 214a27360a6532b0dcd4d91abc74fda3
+      size: 5966
+    outs:
+    - path: models/churn_model.pkl
+      hash: md5
+      md5: fbfc30dcc526ec4c225543f4791e029c
+      size: 139752
+    - path: models/feature_names.json
+      hash: md5
+      md5: 30e924bab30d26cbda9f09759c21a7fe
+      size: 737
+    - path: models/scaler.pkl
+      hash: md5
+      md5: f5e66c1280aa26e9b43c34ecafc8c723
+      size: 2263
+    - path: reports/metrics.json
+      hash: md5
+      md5: e250662ea4c2daed444c0ead52083824
+      size: 31
